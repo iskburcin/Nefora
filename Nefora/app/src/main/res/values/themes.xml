@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Themes (Material 3 / DayNight)
+    ============================================================
+    Base: Theme.Material3.DayNight.NoActionBar
+    All colorAttribute → @color/nefora_* mapping so light/dark
+    switches happen automatically via values-night/colors.xml.
+
+    Themes defined here:
+      Theme.Nefora              — default (with action bar stub, used as app-level theme)
+      Theme.Nefora.NoActionBar  — full-screen / splash / immersive activities
+
+    Typography styles are defined in type.xml (Phase 1 Task 1).
+-->
+<resources>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         BASE THEME
+         Applied in AndroidManifest android:theme on <application>.
+         All activities inherit this unless they override with NoActionBar.
+    ══════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.Nefora" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Global Font Family -->
+        <item name="android:fontFamily">@font/inter_regular</item>
+
+        <!-- Primary brand color roles -->
+        <item name="colorPrimary">@color/nefora_primary</item>
+        <item name="colorOnPrimary">@color/nefora_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nefora_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nefora_on_primary_container</item>
+
+        <!-- Secondary roles -->
+        <item name="colorSecondary">@color/nefora_secondary</item>
+        <item name="colorOnSecondary">@color/nefora_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nefora_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nefora_on_secondary_container</item>
+
+        <!-- Tertiary roles -->
+        <item name="colorTertiary">@color/nefora_tertiary</item>
+        <item name="colorOnTertiary">@color/nefora_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nefora_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nefora_on_tertiary_container</item>
+
+        <!-- Error roles -->
+        <item name="colorError">@color/nefora_error</item>
+        <item name="colorOnError">@color/nefora_on_error</item>
+        <item name="colorErrorContainer">@color/nefora_error_container</item>
+        <item name="colorOnErrorContainer">@color/nefora_on_error_container</item>
+
+        <!-- Background / Surface roles -->
+        <item name="android:colorBackground">@color/nefora_background</item>
+        <item name="colorBackground">@color/nefora_background</item>
+        <item name="colorOnBackground">@color/nefora_on_background</item>
+        <item name="colorSurface">@color/nefora_surface</item>
+        <item name="colorOnSurface">@color/nefora_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/nefora_on_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/nefora_surface_variant</item>
+
+        <!-- Outline roles -->
+        <item name="colorOutline">@color/nefora_outline</item>
+        <item name="colorOutlineVariant">@color/nefora_outline_variant</item>
+
+        <!-- Inverse roles -->
+        <item name="colorSurfaceInverse">@color/nefora_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/nefora_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/nefora_inverse_primary</item>
+
+        <!-- Typography — wire Nefora type scale to Material 3 text appearance attrs -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Nefora.DisplayLg</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Nefora.HeadlineLg</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Nefora.HeadlineMd</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nefora.HeadlineSm</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Nefora.TitleLg</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Nefora.TitleMd</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Nefora.TitleSm</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Nefora.BodyLg</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nefora.BodyMd</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Nefora.BodySm</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Nefora.LabelLg</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Nefora.LabelMd</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Nefora.LabelSm</item>
+
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         NO ACTION BAR THEME
+         Used by: SplashActivity, OnboardingActivity, ActiveSessionActivity.
+         Inherits all color tokens from Theme.Nefora above.
+    ══════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.Nefora.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SPLASH SCREEN THEME
+         Sets the window background to the cream canvas so there is no
+         white flash before SplashActivity's layout inflates.
+         Used specifically on SplashActivity in AndroidManifest.
+     ══════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.Nefora.Splash" parent="Theme.Nefora.NoActionBar">
+        <item name="android:windowBackground">@color/nefora_background</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+</resources>

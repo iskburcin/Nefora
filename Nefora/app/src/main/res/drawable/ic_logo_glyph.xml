@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Logo Glyph (Lungs Icon)
+    ============================================================
+    This is the simplified, single-color lungs glyph used as:
+      • The app logo centered on the Splash screen
+      • The foreground layer of the adaptive launcher icon (see ic_launcher.xml)
+      • The splash-screen brand mark
+
+    Design notes (from DESIGN.md + uploaded Image 2):
+      - Shape: two symmetric "balloon" lung lobes joined at a central trachea stem
+      - Light mode: terracotta (#924A3A) on transparent background
+      - The glyph is intentionally simple (no fine detail) so it scales cleanly
+        from 48dp notification icon up to 192dp splash hero
+
+    viewBox is 100×100 px design space; renders at any dp size via ImageView
+    width/height attrs in layouts (no intrinsic size dependency).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Trachea stem (center vertical tube) -->
+    <path
+        android:fillColor="@color/nefora_primary"
+        android:pathData="
+          M46,10
+          C46,10 46,8 50,8
+          C54,8 54,10 54,10
+          L54,32
+          C54,32 54,34 50,34
+          C46,34 46,32 46,32
+          Z" />
+
+    <!-- Left lung lobe -->
+    <path
+        android:fillColor="@color/nefora_primary"
+        android:pathData="
+          M44,30
+          C44,30 18,28 12,48
+          C8,60 10,76 20,84
+          C28,90 38,88 42,82
+          C46,76 46,64 44,54
+          Z" />
+
+    <!-- Right lung lobe -->
+    <path
+        android:fillColor="@color/nefora_primary"
+        android:pathData="
+          M56,30
+          C56,30 82,28 88,48
+          C92,60 90,76 80,84
+          C72,90 62,88 58,82
+          C54,76 54,64 56,54
+          Z" />
+
+    <!-- Left lung highlight (inner lighter area for depth) -->
+    <path
+        android:fillColor="@color/nefora_primary_container"
+        android:fillAlpha="0.35"
+        android:pathData="
+          M40,38
+          C40,38 22,38 18,52
+          C14,64 18,76 26,80
+          C32,83 38,80 40,74
+          C42,68 42,56 40,46
+          Z" />
+
+    <!-- Right lung highlight -->
+    <path
+        android:fillColor="@color/nefora_primary_container"
+        android:fillAlpha="0.35"
+        android:pathData="
+          M60,38
+          C60,38 78,38 82,52
+          C86,64 82,76 74,80
+          C68,83 62,80 60,74
+          C58,68 58,56 60,46
+          Z" />
+
+</vector>

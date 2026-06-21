@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="?attr/colorOutlineVariant"
+    app:cardBackgroundColor="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Phoneme Pattern Label (monospace, primary color) -->
+        <TextView
+            android:id="@+id/tv_phoneme_pattern"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="sa · se · sı · si"
+            android:textSize="12sp"
+            android:textColor="?attr/colorPrimary"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.05"
+            android:textStyle="bold" />
+
+        <!-- Exercise Title + Bookmark row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="6dp">
+
+            <TextView
+                android:id="@+id/tv_artic_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="S-Z Clarity Drill"
+                android:textAppearance="@style/TextAppearance.Nefora.TitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_artic_bookmark"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_bookmark_border"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="?attr/colorPrimary"
+                android:contentDescription="Bookmark" />
+
+        </LinearLayout>
+
+        <!-- Difficulty chip + meta row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="10dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_artic_difficulty"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:text="Beginner"
+                android:textSize="11sp"
+                app:chipMinHeight="28dp"
+                app:chipStartPadding="8dp"
+                app:chipEndPadding="8dp" />
+
+            <TextView
+                android:id="@+id/tv_artic_meta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="10 reps · Tongue tip"
+                android:textSize="12sp"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <!-- Bottom row: Rhythm indicator + Practice button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+
+            <!-- Rhythm dots -->
+            <com.nefora.app.ui.articulation.RhythmIndicatorView
+                android:id="@+id/rhythm_indicator"
+                android:layout_width="0dp"
+                android:layout_height="16dp"
+                android:layout_weight="1" />
+
+            <!-- Practice button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btn_artic_practice"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorPrimary">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="Practice"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:clickable="false"
+                    android:focusable="false" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

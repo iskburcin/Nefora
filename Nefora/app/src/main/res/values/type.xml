@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Typography Scale (TextAppearance styles)
+    ============================================================
+    Source: DESIGN.md type scale + HTML mockup audit
+    Fonts:
+      Manrope  — headlines, display (weights: 400 / 600 / 700 / 800)
+      Inter    — body text, labels   (weights: 400 / 500 / 600)
+
+    Font XML descriptors live in res/font/:
+      manrope.xml  → references manrope_regular / bold / semibold / extrabold
+      inter.xml    → references inter_regular / medium / semibold
+
+    Scale (name → size/lineHeight / font / weight / letterSpacing):
+      DisplayLg    48sp / 56sp  Manrope 700  -0.02em
+      HeadlineLg   32sp / 40sp  Manrope 600
+      HeadlineMd   24sp / 32sp  Manrope 600
+      BodyLg       18sp / 28sp  Inter 400
+      BodyMd       16sp / 24sp  Inter 400
+      LabelLg      14sp / 20sp  Inter 500   +0.1em
+      LabelMd      12sp / 16sp  Inter 500
+
+    Usage: android:textAppearance="@style/TextAppearance.Nefora.HeadlineLg"
+
+    Note on letterSpacing: Android uses em units natively in XML attributes
+    (no conversion needed).
+-->
+<resources>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         DISPLAY
+    ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        DisplayLg: 48sp / 56sp line-height, Manrope ExtraBold (800),
+        letter-spacing -0.02em
+        Used for: hero numbers, splash tagline
+    -->
+    <style name="TextAppearance.Nefora.DisplayLg" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/manrope_extrabold</item>
+        <item name="android:textSize">48sp</item>
+        <item name="lineHeight">56sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         HEADLINE
+    ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        HeadlineLg: 32sp / 40sp, Manrope SemiBold (600)
+        Used for: onboarding titles, screen section headers
+    -->
+    <style name="TextAppearance.Nefora.HeadlineLg" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="lineHeight">40sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        HeadlineMd: 24sp / 32sp, Manrope SemiBold (600)
+        Used for: card titles, dialog titles, section headers
+    -->
+    <style name="TextAppearance.Nefora.HeadlineMd" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="lineHeight">32sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        HeadlineSm: 20sp / 28sp, Manrope SemiBold (600)
+        Used for: smaller section headers, list group labels
+    -->
+    <style name="TextAppearance.Nefora.HeadlineSm" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">28sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         BODY
+    ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        BodyLg: 18sp / 28sp, Inter Regular (400)
+        Used for: onboarding subtitles, card descriptions
+    -->
+    <style name="TextAppearance.Nefora.BodyLg" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">18sp</item>
+        <item name="lineHeight">28sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        BodyMd: 16sp / 24sp, Inter Regular (400)
+        Used for: general body text, TextInputLayout helper text
+    -->
+    <style name="TextAppearance.Nefora.BodyMd" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        BodySm: 14sp / 20sp, Inter Regular (400)
+        Used for: captions, timestamps, secondary body text
+    -->
+    <style name="TextAppearance.Nefora.BodySm" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         LABEL
+    ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        LabelLg: 14sp / 20sp, Inter Medium (500), +0.1em tracking
+        Used for: button labels, navigation labels, chips
+    -->
+    <style name="TextAppearance.Nefora.LabelLg" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        LabelMd: 12sp / 16sp, Inter Medium (500)
+        Used for: metadata labels, badge text, small tags
+    -->
+    <style name="TextAppearance.Nefora.LabelMd" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!--
+        LabelSm: 11sp / 16sp, Inter Medium (500)
+        Used for: very small labels, timestamp suffixes
+    -->
+    <style name="TextAppearance.Nefora.LabelSm" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         TITLE (for Material toolbar / dialog titles)
+    ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        TitleLg: 22sp / 28sp, Manrope SemiBold (600)
+        Used for: Toolbar titles, dialog headers
+    -->
+    <style name="TextAppearance.Nefora.TitleLg" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="lineHeight">28sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        TitleMd: 16sp / 24sp, Manrope SemiBold (600), +0.015em
+        Used for: sub-section titles, card headers
+    -->
+    <style name="TextAppearance.Nefora.TitleMd" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:letterSpacing">0.015</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!--
+        TitleSm: 14sp / 20sp, Manrope SemiBold (600), +0.01em
+        Used for: small card titles, row titles
+    -->
+    <style name="TextAppearance.Nefora.TitleSm" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+    </style>
+
+    <!-- Compatibility Aliases for layouts -->
+    <style name="TextAppearance.Nefora.HeadlineMedium" parent="TextAppearance.Nefora.HeadlineMd" />
+    <style name="TextAppearance.Nefora.HeadlineLarge" parent="TextAppearance.Nefora.HeadlineLg" />
+    <style name="TextAppearance.Nefora.TitleMedium" parent="TextAppearance.Nefora.TitleMd" />
+    <style name="TextAppearance.Nefora.TitleLarge" parent="TextAppearance.Nefora.TitleLg" />
+    <style name="TextAppearance.Nefora.TitleSmall" parent="TextAppearance.Nefora.TitleSm" />
+    <style name="TextAppearance.Nefora.BodyLarge" parent="TextAppearance.Nefora.BodyLg" />
+    <style name="TextAppearance.Nefora.BodyMedium" parent="TextAppearance.Nefora.BodyMd" />
+    <style name="TextAppearance.Nefora.BodySmall" parent="TextAppearance.Nefora.BodySm" />
+    <style name="TextAppearance.Nefora.LabelLarge" parent="TextAppearance.Nefora.LabelLg" />
+    <style name="TextAppearance.Nefora.LabelMedium" parent="TextAppearance.Nefora.LabelMd" />
+    <style name="TextAppearance.Nefora.LabelSmall" parent="TextAppearance.Nefora.LabelSm" />
+
+</resources>

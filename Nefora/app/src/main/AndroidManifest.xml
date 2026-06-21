@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Android Manifest
+    ============================================================
+    applicationId : com.nefora.app
+    minSdk        : 33 (Android 13)
+    targetSdk     : 36 (Android 16)
+
+    Permissions used:
+      (none in Phase 1 — all data is local/mock)
+      Phase 2 additions expected:
+        INTERNET              — REST API calls to Spring backend
+        POST_NOTIFICATIONS    — session reminders (API 33+ requires runtime grant)
+
+    Activities declared here (all Phase 1):
+      SplashActivity         — launcher entry point, no action bar
+      OnboardingActivity     — ViewPager2 onboarding, no action bar
+      SignUpActivity         — registration form
+      SignInActivity         — login form
+      ForgotPasswordActivity — password reset (mock in Phase 1)
+      MainActivity           — app shell with BottomNavigationView + NavHostFragment
+      SelectCategoryActivity — exercise category picker grid
+      BreathPatternsActivity — breath patterns list
+      ActiveSessionActivity  — immersive breath session (full screen)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".NeforaApplication"
+        android:allowBackup="true"
+        android:icon="@drawable/logo_circle"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/logo_circle"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Nefora"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SPLASH SCREEN
+             Entry point for the application. Full-screen, no action bar.
+             Advances to OnboardingActivity (first launch) or SignInActivity.
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Nefora.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             ONBOARDING
+             3-slide ViewPager2 flow. Shown only on first launch.
+             SharedPreferences key: has_seen_onboarding (boolean)
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nefora.NoActionBar" />
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             AUTH SCREENS
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.auth.SignUpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.auth.SignInActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.auth.ForgotPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             MAIN SHELL
+             Hosts BottomNavigationView + NavHostFragment for all 5 tabs.
+             Fragments: Dashboard, Breath, Exercise, Plans (stub), Profile.
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             EXERCISE SCREENS
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.exercise.SelectCategoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.exercise.TongueTwistersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.exercise.AddCustomTwisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.exercise.PracticeSessionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.exercise.ExerciseListActivity"
+            android:exported="false" />
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             ARTICULATION SCREENS
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.articulation.ArticulationListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.articulation.ArticulationPracticeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             BREATH SCREENS
+        ═══════════════════════════════════════════════════════════════ -->
+        <activity
+            android:name=".ui.breath.BreathPatternsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.breath.AddCustomBreathActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+            ActiveSessionActivity — immersive full-screen session.
+            Hides system bars via WindowInsetsController.
+            Receives Intent extras: EXTRA_PATTERN_NAME (String),
+            EXTRA_PHASE_TIMINGS (int[]): [inhale, hold, exhale, hold] seconds.
+        -->
+        <activity
+            android:name=".ui.breath.ActiveSessionActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nefora.NoActionBar" />
+
+        <activity
+            android:name=".ui.plans.ActiveRoutineActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nefora.NoActionBar" />
+
+    </application>
+
+</manifest>

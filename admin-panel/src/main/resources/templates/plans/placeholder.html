@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Training Plans')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('plans')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="#{sidebar.plans}">Training Plans</h1>
+            </header>
+
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); padding: 3rem; border-radius: 0.75rem; text-align: center; box-shadow: var(--shadow-lg); max-width: 700px; margin: 2rem auto;">
+                <div style="font-size: 4rem; margin-bottom: 1.5rem; filter: grayscale(1);">🗓️</div>
+                <h2 style="margin-bottom: 1rem;" th:text="#{plans.placeholder_title}">Phase 3: Training Plans Feature</h2>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem;" th:text="#{plans.placeholder_text}">
+                    The Training Plans management engine is scheduled for construction in Phase 3. Here you will be able to construct weekly breathing plans, set target durations, assign specific exercises/sequences to users, and track cohort adherence.
+                </p>
+                <div style="display: inline-block; background-color: var(--bg-primary); padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: 1px dashed var(--border-color); font-weight: 500; color: var(--accent-teal);">
+                    Status: PLANNED (PHASE 3)
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

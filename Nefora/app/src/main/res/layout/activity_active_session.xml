@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackground">
+
+    <!-- Top Bar: Exit & Settings -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btn_close_wrapper"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_close"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/colorOnSurface"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Close" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tv_session_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="Box Breathing"
+        android:textAppearance="@style/TextAppearance.Nefora.TitleMedium"
+        android:textColor="?attr/colorOnSurface"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btn_close_wrapper"
+        app:layout_constraintEnd_toEndOf="parent">
+    </TextView>
+
+    <!-- Interactive Active Breathing Orb Container -->
+    <FrameLayout
+        android:id="@+id/orb_frame"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/control_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.45">
+
+        <!-- Outer Progress Circle tracking session completion (larger than orb, lower transparency) -->
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/session_progress_bar"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_gravity="center"
+            android:alpha="0.55"
+            app:indicatorSize="300dp"
+            app:trackColor="?attr/colorSurfaceVariant"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackThickness="6dp"
+            android:max="100"
+            android:progress="0" />
+
+        <!-- Living Breathing Orb View -->
+        <com.nefora.app.ui.breath.BreathingOrbView
+            android:id="@+id/active_orb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Labels overlaid inside the orb -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center">
+
+            <TextView
+                android:id="@+id/tv_phase_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INHALE"
+                android:textSize="12sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <TextView
+                android:id="@+id/tv_countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4"
+                android:textSize="54sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:layout_marginVertical="2dp" />
+
+            <TextView
+                android:id="@+id/tv_cycle_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cycle: 1 / 10"
+                android:textSize="11sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:letterSpacing="0.05" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Remaining Session Timer (centered, remaining label text removed) -->
+    <TextView
+        android:id="@+id/tv_session_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="02:30"
+        android:textAppearance="@style/TextAppearance.Nefora.TitleMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/orb_frame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Bottom Controls Glass Frame -->
+    <LinearLayout
+        android:id="@+id/control_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="48dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="?attr/colorOutlineVariant"
+            app:cardBackgroundColor="?attr/colorSurface">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="12dp">
+
+                <!-- Stop Session -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_stop"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                    <ImageButton
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_stop"
+                        app:tint="?attr/colorPrimary"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Stop"
+                        android:clickable="false"
+                        android:focusable="false" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Pause/Play FAB -->
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab_pause_play"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:src="@drawable/ic_pause"
+                    app:tint="@color/nefora_on_primary"
+                    app:backgroundTint="?attr/colorPrimary"
+                    android:contentDescription="Pause/Play"
+                    app:elevation="4dp" />
+
+                <!-- Metronome quick toggle -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_toggle_metronome"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                    <ImageButton
+                        android:id="@+id/btn_metronome_icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_waves"
+                        app:tint="?attr/colorOnSurface"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Metronome Toggle"
+                        android:clickable="false"
+                        android:focusable="false" />
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

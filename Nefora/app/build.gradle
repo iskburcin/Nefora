@@ -1,0 +1,120 @@
+/**
+ * NEFORA — App Module Build Configuration
+ *
+ * Platform:        Android (Java only — no Kotlin)
+ * compileSdk:      36  (API 36, Android 16)
+ * minSdk:          33  (API 33, Android 13 — required by spec)
+ * targetSdk:       36
+ * applicationId:   com.nefora.app
+ *
+ * Key build features:
+ *   - ViewBinding enabled (never use findViewById)
+ *
+ * Dependency policy:
+ *   - All AndroidX + Material versions pinned here explicitly.
+ *   - Glide used for image loading (Phase 1: local drawables / placeholders only).
+ *   - Navigation Component (fragment + ui) for in-app navigation.
+ *   - ViewPager2 for onboarding swipe flow.
+ */
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nefora.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.nefora.app"
+        minSdk 33
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        // ViewBinding — required by architecture spec. Never use findViewById().
+        viewBinding true
+    }
+}
+
+dependencies {
+    // -----------------------------------------------------------------------
+    // AndroidX Core / AppCompat
+    // Provides Activity/Fragment base classes, backward-compatible APIs.
+    // Required: spec mandates AppCompat for minSdk 33 backward compatibility.
+    // -----------------------------------------------------------------------
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+
+    // -----------------------------------------------------------------------
+    // Material Design 3 Components
+    // MaterialButton, TextInputLayout, FloatingActionButton, Snackbar, etc.
+    // Required: spec explicitly mandates Material 3 UI components.
+    // -----------------------------------------------------------------------
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // -----------------------------------------------------------------------
+    // ConstraintLayout
+    // Flexible constraint-based layout for complex screens.
+    // Used across all 15 Phase-1 screens for precise positioning.
+    // -----------------------------------------------------------------------
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // -----------------------------------------------------------------------
+    // Navigation Component (Fragment + UI)
+    // Drives the NavHostFragment in MainActivity (main_nav_graph.xml).
+    // NavigationUI wires BottomNavigationView ↔ NavController automatically.
+    // Required: spec mandates Navigation Component for bottom-nav flow.
+    // -----------------------------------------------------------------------
+    implementation 'androidx.navigation:navigation-fragment:2.8.9'
+    implementation 'androidx.navigation:navigation-ui:2.8.9'
+
+    // -----------------------------------------------------------------------
+    // ViewPager2
+    // Powers the 3-slide onboarding flow (OnboardingActivity).
+    // Replaces legacy ViewPager; required by spec for onboarding slides.
+    // -----------------------------------------------------------------------
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+
+    // -----------------------------------------------------------------------
+    // Glide (image loading)
+    // Used for avatar/thumbnail image loading with caching.
+    // Phase 1: only local drawables/placeholders — no remote URLs.
+    // Phase 2: swap placeholder Glide calls for real URL loading.
+    // -----------------------------------------------------------------------
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+    // -----------------------------------------------------------------------
+    // Networking (Retrofit, OkHttp, Gson)
+    // Required: Phase 2 remote communication with backend
+    // -----------------------------------------------------------------------
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+
+    // -----------------------------------------------------------------------
+    // Testing
+    // -----------------------------------------------------------------------
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

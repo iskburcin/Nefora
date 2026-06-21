@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackground">
+
+    <!-- WebView Shader Background -->
+    <WebView
+        android:id="@+id/web_shader_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.85" />
+
+    <!-- Ambient Top Glow -->
+    <View
+        android:layout_width="350dp"
+        android:layout_height="350dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="-100dp"
+        android:layout_marginStart="-100dp"
+        android:background="@drawable/bg_splash_glow"
+        android:alpha="0.15" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Custom Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="16dp">
+
+            <!-- Close Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btn_close"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorOutlineVariant"
+                app:cardBackgroundColor="?attr/colorSurface">
+
+                <ImageButton
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_close"
+                    app:tint="?attr/colorPrimary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Close"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="Custom Breath Builder"
+                android:textAppearance="@style/TextAppearance.Nefora.TitleLarge"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="24dp">
+
+                <!-- Live Preview Animation Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="8dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:cardBackgroundColor="?attr/colorSurface">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <!-- The Live Preview Orb -->
+                        <com.nefora.app.ui.breath.BreathingOrbView
+                            android:id="@+id/preview_orb"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <!-- Phase indicator and countdown overlaid inside orb view -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:layout_gravity="center">
+
+                            <TextView
+                                android:id="@+id/tv_preview_phase"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="INHALE"
+                                android:textSize="11sp"
+                                android:textColor="#B0BEC5"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.1" />
+
+                            <TextView
+                                android:id="@+id/tv_preview_countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4"
+                                android:textSize="32sp"
+                                android:textColor="@color/white"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Input Forms Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:cardBackgroundColor="?attr/colorSurface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <!-- Pattern Name -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Breath Pattern Name"
+                            android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            app:boxStrokeColor="?attr/colorPrimary"
+                            app:hintEnabled="false">
+
+                            <EditText
+                                android:id="@+id/et_custom_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="50dp"
+                                android:paddingHorizontal="12dp"
+                                android:hint="e.g. Morning Focus Flow"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="14sp"
+                                android:singleLine="true"
+                                android:background="@drawable/bg_difficulty_badge"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <!-- Inhale timing slider -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="20dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Inhale Duration"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textStyle="bold"
+                                    android:layout_centerVertical="true" />
+                                <EditText
+                                    android:id="@+id/et_inhale_val"
+                                    android:layout_width="56dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:text="4"
+                                    android:inputType="number"
+                                    android:maxLength="3"
+                                    android:textSize="13sp"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold"
+                                    android:background="@drawable/bg_difficulty_badge"
+                                    android:imeOptions="actionDone"
+                                    android:selectAllOnFocus="true" />
+                            </RelativeLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_inhale"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:min="1"
+                                android:max="120"
+                                android:progress="4" />
+                        </LinearLayout>
+
+                        <!-- Hold Full timing slider -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="16dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Hold Full (Inhaled)"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textStyle="bold"
+                                    android:layout_centerVertical="true" />
+                                <EditText
+                                    android:id="@+id/et_hold_full_val"
+                                    android:layout_width="56dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:text="4"
+                                    android:inputType="number"
+                                    android:maxLength="3"
+                                    android:textSize="13sp"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold"
+                                    android:background="@drawable/bg_difficulty_badge"
+                                    android:imeOptions="actionDone"
+                                    android:selectAllOnFocus="true" />
+                            </RelativeLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_hold_full"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:min="0"
+                                android:max="120"
+                                android:progress="4" />
+                        </LinearLayout>
+
+                        <!-- Exhale timing slider -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="16dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Exhale Duration"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textStyle="bold"
+                                    android:layout_centerVertical="true" />
+                                <EditText
+                                    android:id="@+id/et_exhale_val"
+                                    android:layout_width="56dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:text="4"
+                                    android:inputType="number"
+                                    android:maxLength="3"
+                                    android:textSize="13sp"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold"
+                                    android:background="@drawable/bg_difficulty_badge"
+                                    android:imeOptions="actionDone"
+                                    android:selectAllOnFocus="true" />
+                            </RelativeLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_exhale"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:min="1"
+                                android:max="120"
+                                android:progress="4" />
+                        </LinearLayout>
+
+                        <!-- Hold Empty timing slider -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="16dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Hold Empty (Exhaled)"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textStyle="bold"
+                                    android:layout_centerVertical="true" />
+                                <EditText
+                                    android:id="@+id/et_hold_empty_val"
+                                    android:layout_width="56dp"
+                                    android:layout_height="32dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:text="4"
+                                    android:inputType="number"
+                                    android:maxLength="3"
+                                    android:textSize="13sp"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold"
+                                    android:background="@drawable/bg_difficulty_badge"
+                                    android:imeOptions="actionDone"
+                                    android:selectAllOnFocus="true" />
+                            </RelativeLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_hold_empty"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:min="0"
+                                android:max="120"
+                                android:progress="4" />
+                        </LinearLayout>
+
+                        <!-- Advanced Configurations Panel -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="?attr/colorOutlineVariant"
+                            android:layout_marginTop="24dp"
+                            android:layout_marginBottom="16dp" />
+
+                        <!-- Metronome Switch -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="16dp">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Metronome Cues"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelLarge"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textStyle="bold" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Play audible tick sound every second"
+                                    android:textSize="12sp"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            </LinearLayout>
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_metronome"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true" />
+                        </LinearLayout>
+
+                        <!-- Vibration Switch -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="16dp">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Vibration Feedback"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelLarge"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textStyle="bold" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Vibrate at phase transitions"
+                                    android:textSize="12sp"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            </LinearLayout>
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_vibration"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true" />
+                        </LinearLayout>
+
+                        <!-- Audio Guidance Switch -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="16dp">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="AI Audio Coach [Soon]"
+                                    android:textAppearance="@style/TextAppearance.Nefora.LabelLarge"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textStyle="bold" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="AI voice instructing inhale and exhale phases"
+                                    android:textSize="12sp"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            </LinearLayout>
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_audio_guidance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="false"
+                                android:enabled="false" />
+                        </LinearLayout>
+
+                        <!-- Ambient Sound Options -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Background Sound"
+                            android:textAppearance="@style/TextAppearance.Nefora.LabelMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textStyle="bold"
+                            android:layout_marginTop="8dp" />
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chip_group_ambient"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            app:singleSelection="true"
+                            app:selectionRequired="true">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip_ambient_none"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Silent"
+                                android:checked="true"
+                                app:chipCornerRadius="16dp"
+                                app:chipStrokeColor="?attr/colorOutline"
+                                app:chipStrokeWidth="1dp"
+                                app:chipBackgroundColor="?attr/colorSurface" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip_ambient_ocean"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ocean Waves"
+                                app:chipCornerRadius="16dp"
+                                app:chipStrokeColor="?attr/colorOutline"
+                                app:chipStrokeWidth="1dp"
+                                app:chipBackgroundColor="?attr/colorSurface" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chip_ambient_drone"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Deep Drone"
+                                app:chipCornerRadius="16dp"
+                                app:chipStrokeColor="?attr/colorOutline"
+                                app:chipStrokeWidth="1dp"
+                                app:chipBackgroundColor="?attr/colorSurface" />
+
+                        </com.google.android.material.chip.ChipGroup>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Save Button Container -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save_pattern"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="24dp"
+                    android:text="Save Breathing Pattern"
+                    android:textStyle="bold"
+                    app:backgroundTint="?attr/colorPrimary" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

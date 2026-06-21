@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="header(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Nefora Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-theme');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-theme'));
+            }
+        })();
+    </script>
+</head>
+<body>
+
+<aside th:fragment="sidebar(activePage)" class="sidebar">
+    <div class="sidebar-brand">
+        <span class="sidebar-brand-glow">Nefora Admin</span>
+    </div>
+    <nav style="flex-grow: 1;">
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}" class="sidebar-link" th:classappend="${activePage == 'dashboard'} ? 'active' : ''" th:text="#{sidebar.dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/users}" class="sidebar-link" th:classappend="${activePage == 'users'} ? 'active' : ''" th:text="#{sidebar.users}">User Management</a></li>
+            <li><a th:href="@{/categories}" class="sidebar-link" th:classappend="${activePage == 'categories'} ? 'active' : ''" th:text="#{sidebar.categories}">Categories</a></li>
+            <li><a th:href="@{/exercises}" class="sidebar-link" th:classappend="${activePage == 'exercises'} ? 'active' : ''" th:text="#{sidebar.exercises}">Exercises</a></li>
+            <li><a th:href="@{/patterns}" class="sidebar-link" th:classappend="${activePage == 'patterns'} ? 'active' : ''" th:text="#{sidebar.patterns}">Breath Patterns</a></li>
+            <li><a th:href="@{/plans}" class="sidebar-link" th:classappend="${activePage == 'plans'} ? 'active' : ''" th:text="#{sidebar.plans}">Training Plans</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Theme & Language Controls -->
+    <div class="sidebar-controls" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.85rem; color: var(--text-secondary);" th:text="#{settings.theme}">Theme</span>
+            <button onclick="toggleTheme()" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; cursor: pointer;">
+                🌓 <span th:text="#{settings.toggle}">Toggle</span>
+            </button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.85rem; color: var(--text-secondary);" th:text="#{settings.language}">Language</span>
+            <div style="display: flex; gap: 0.25rem;">
+                <a href="?lang=en" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; text-decoration: none;">EN</a>
+                <a href="?lang=tr" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; text-decoration: none;">TR</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}" class="sidebar-link" style="color: var(--accent-pink);" th:text="#{sidebar.signout}">Sign Out</a>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-theme');
+            document.documentElement.classList.toggle('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+    </script>
+</aside>
+
+</body>
+</html>

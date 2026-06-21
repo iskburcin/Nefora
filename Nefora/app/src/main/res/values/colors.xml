@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Color Tokens (Light Mode)
+    ============================================================
+    Source of truth: DESIGN.md (terracotta / cream palette)
+    Seed color: #924A3A (terracotta primary)
+
+    Dark mode overrides live in: values-night/colors.xml
+    All tokens are named nefora_* to avoid collisions with Material default names.
+
+    DO NOT add arbitrary hex values here.
+    Every color must be mapped to a semantic role in themes.xml.
+-->
+<resources>
+
+    <!-- ── PRIMARY — Soft Terracotta / Orange-Brown ────────────────────────── -->
+    <color name="nefora_primary">#B35B48</color>
+    <color name="nefora_on_primary">#FFFFFF</color>
+    <color name="nefora_primary_container">#FADCD4</color>
+    <color name="nefora_on_primary_container">#3E150C</color>
+
+    <!-- ── SECONDARY — Soft Warm Sand / Brown ─────────────────────────────── -->
+    <color name="nefora_secondary">#8D7A68</color>
+    <color name="nefora_on_secondary">#FFFFFF</color>
+    <color name="nefora_secondary_container">#EFEAD8</color>
+    <color name="nefora_on_secondary_container">#2C2518</color>
+
+    <!-- ── TERTIARY — Soft Clay / Rose ────────────────────────────────────── -->
+    <color name="nefora_tertiary">#D2957C</color>
+    <color name="nefora_on_tertiary">#FFFFFF</color>
+    <color name="nefora_tertiary_container">#FAECE7</color>
+    <color name="nefora_on_tertiary_container">#471A0B</color>
+
+    <!-- ── ERROR ────────────────────────────────────────────────────────── -->
+    <color name="nefora_error">#BA1A1A</color>
+    <color name="nefora_on_error">#FFFFFF</color>
+    <color name="nefora_error_container">#FFDAD6</color>
+    <color name="nefora_on_error_container">#410002</color>
+
+    <!-- ── BACKGROUND / SURFACE — Warm Cream ───────────────────────────── -->
+    <color name="nefora_background">#FAF6F2</color>
+    <color name="nefora_on_background">#1C1C1A</color>
+    <color name="nefora_surface">#FAF6F2</color>
+    <color name="nefora_on_surface">#1C1C1A</color>
+    <color name="nefora_on_surface_variant">#524E4A</color>
+    <color name="nefora_surface_variant">#F2ECE4</color>
+
+    <!-- ── OUTLINE / DIVIDERS ───────────────────────────────────────────── -->
+    <color name="nefora_outline">#8A827B</color>
+    <color name="nefora_outline_variant">#DBD4CB</color>
+
+    <!-- ── INVERSE ──────────────────────────────────────────────────────── -->
+    <color name="nefora_inverse_surface">#313130</color>
+    <color name="nefora_inverse_on_surface">#F5F5F3</color>
+    <color name="nefora_inverse_primary">#A6BCA8</color>
+
+    <!-- ── SCRIM / SHADOW ───────────────────────────────────────────────── -->
+    <color name="nefora_scrim">#000000</color>
+
+    <!-- ── DARK IMMERSIVE THEME (For Active Sessions) ────────────────────── -->
+    <color name="nefora_dark_bg">#1A110F</color>
+    <color name="nefora_dark_surface">#291E1C</color>
+    <color name="nefora_dark_surface_variant">#3C2E2B</color>
+    <color name="nefora_dark_outline">#5B4845</color>
+    <color name="nefora_dark_track">#332522</color>
+
+    <!-- Splash Screen gradient background colors -->
+    <color name="splash_gradient_start">#FFFFFF</color>
+    <color name="splash_gradient_end">#F5F3EE</color>
+
+    <!-- Standard utility colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

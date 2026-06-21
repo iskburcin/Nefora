@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nefora Admin - Login</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-theme');
+                document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-theme'));
+            }
+        })();
+    </script>
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <h1 class="login-title" th:text="#{login.title}">NEFORA</h1>
+        <p class="login-subtitle" th:text="#{login.subtitle}">Admin Portal Access</p>
+        
+        <div th:if="${error}" class="login-error" th:text="${error}"></div>
+        
+        <form th:action="@{/login}" method="post">
+            <div class="form-group" style="text-align: left;">
+                <label class="form-label" for="username" th:text="#{login.username}">Username or Email</label>
+                <input class="form-input" type="text" id="username" name="username" required autocomplete="username">
+            </div>
+            
+            <div class="form-group" style="text-align: left;">
+                <label class="form-label" for="password" th:text="#{login.password}">Password</label>
+                <input class="form-input" type="password" id="password" name="password" required autocomplete="current-password">
+            </div>
+            
+            <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 1rem;" th:text="#{login.signin}">Sign In</button>
+        </form>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; justify-content: center; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <a href="?lang=en" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; text-decoration: none;">EN</a>
+            <a href="?lang=tr" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; text-decoration: none;">TR</a>
+        </div>
+    </div>
+</body>
+</html>

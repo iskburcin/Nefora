@@ -1,0 +1,61 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nefora-mysql
+    environment:
+      MYSQL_DATABASE: nefora
+      MYSQL_USER: nefora_app
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - nefora_mysql_data:/var/lib/mysql
+    networks:
+      - nefora_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "nefora_app", "-p${DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./nefora-backend
+    container_name: nefora-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: nefora
+      DB_USER: nefora_app
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nefora-backend/logs:/app/logs
+    networks:
+      - nefora_net
+
+  admin:
+    build: ./admin-panel
+    container_name: nefora-admin
+    depends_on:
+      backend:
+        condition: service_started
+    environment:
+      BACKEND_API_BASE_URL: http://backend:8080
+    ports:
+      - "8081:8081"
+    networks:
+      - nefora_net
+
+networks:
+  nefora_net:
+    driver: bridge
+
+volumes:
+  nefora_mysql_data:

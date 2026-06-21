@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Font Certificates
+    Fonts are now bundled as static TTF assets in res/font/,
+    so this file is intentionally empty. No provider certs needed.
+-->
+<resources/>

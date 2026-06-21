@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Dashboard')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('dashboard')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="#{dashboard.title}">Dashboard Overview</h1>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="card-title" th:text="#{dashboard.total_users}">Total Registered Users</div>
+                    <div class="card-value" th:text="${summary.totalUsers}">0</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-title" th:text="#{dashboard.new_signups}">New Signups (7 Days)</div>
+                    <div class="card-value" style="color: var(--accent-teal);" th:text="${summary.signupsThisWeek}">0</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-title" th:text="#{dashboard.total_sessions}">Total Breathing Sessions</div>
+                    <div class="card-value" style="color: var(--accent-blue);" th:text="${summary.totalSessions}">0</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-title" th:text="#{dashboard.completion_rate}">Session Completion Rate</div>
+                    <div class="card-value" style="color: var(--accent-indigo);" th:text="${#numbers.formatDecimal(summary.completionRate, 1, 1)} + '%'">0.0%</div>
+                </div>
+            </div>
+
+            <!-- Welcome panel -->
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); padding: 2rem; border-radius: 0.75rem; box-shadow: var(--shadow-md);">
+                <h2 style="margin-bottom: 1rem;" th:text="#{dashboard.welcome_title}">Welcome to the Nefora Admin Console</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 800px;" th:text="#{dashboard.welcome_text}">
+                    Use this panel to manage users, exercise categories, breath pattern definitions, and view system health metrics. Phase 2 functionality has been successfully integrated.
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <a th:href="@{/users}" class="btn btn-primary" th:text="#{dashboard.btn_users}">Manage Users</a>
+                    <a th:href="@{/categories}" class="btn btn-secondary" th:text="#{dashboard.btn_categories}">Manage Categories</a>
+                    <a th:href="@{/patterns}" class="btn btn-secondary" th:text="#{dashboard.btn_patterns}">Manage Patterns</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

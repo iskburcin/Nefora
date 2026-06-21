@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Color Tokens (Dark Mode / Night)
+    ============================================================
+    Generated from Material Theme Builder seed #924A3A.
+    These override values/colors.xml when the device is in dark mode.
+
+    Token names MUST match values/colors.xml exactly so themes.xml
+    can reference @color/nefora_* uniformly in both modes.
+-->
+<resources>
+
+    <!-- ── PRIMARY ──────────────────────────────────────────────────────── -->
+    <color name="nefora_primary">#EAA393</color>
+    <color name="nefora_on_primary">#561A0F</color>
+    <color name="nefora_primary_container">#763023</color>
+    <color name="nefora_on_primary_container">#FADCD4</color>
+
+    <!-- ── SECONDARY ────────────────────────────────────────────────────── -->
+    <color name="nefora_secondary">#D5C3B3</color>
+    <color name="nefora_on_secondary">#3E3024</color>
+    <color name="nefora_secondary_container">#56473A</color>
+    <color name="nefora_on_secondary_container">#F1E6DA</color>
+
+    <!-- ── TERTIARY ─────────────────────────────────────────────────────── -->
+    <color name="nefora_tertiary">#F8C0AD</color>
+    <color name="nefora_on_tertiary">#562719</color>
+    <color name="nefora_tertiary_container">#763C2E</color>
+    <color name="nefora_on_tertiary_container">#FADCD4</color>
+
+    <!-- ── ERROR ────────────────────────────────────────────────────────── -->
+    <color name="nefora_error">#FFB4AB</color>
+    <color name="nefora_on_error">#690005</color>
+    <color name="nefora_error_container">#93000A</color>
+    <color name="nefora_on_error_container">#FFDAD6</color>
+
+    <!-- ── BACKGROUND / SURFACE ─────────────────────────────────────────── -->
+    <color name="nefora_background">#221C1A</color>
+    <color name="nefora_on_background">#EDE0DD</color>
+    <color name="nefora_surface">#221C1A</color>
+    <color name="nefora_on_surface">#EDE0DD</color>
+    <color name="nefora_on_surface_variant">#D5C3BF</color>
+    <color name="nefora_surface_variant">#3A322F</color>
+
+    <!-- ── OUTLINE / DIVIDERS ───────────────────────────────────────────── -->
+    <color name="nefora_outline">#9E928D</color>
+    <color name="nefora_outline_variant">#4D4340</color>
+
+    <!-- ── INVERSE ──────────────────────────────────────────────────────── -->
+    <color name="nefora_inverse_surface">#E3E8E4</color>
+    <color name="nefora_inverse_on_surface">#18221D</color>
+    <color name="nefora_inverse_primary">#5F7161</color>
+
+    <!-- ── SCRIM ─────────────────────────────────────────────────────────── -->
+    <color name="nefora_scrim">#000000</color>
+
+    <!-- ── DARK IMMERSIVE THEME (For Active Sessions) ────────────────────── -->
+    <color name="nefora_dark_bg">#1A110F</color>
+    <color name="nefora_dark_surface">#291E1C</color>
+    <color name="nefora_dark_surface_variant">#3C2E2B</color>
+    <color name="nefora_dark_outline">#5B4845</color>
+    <color name="nefora_dark_track">#332522</color>
+
+    <!-- Splash Screen gradient background colors -->
+    <color name="splash_gradient_start">#1B1110</color>
+    <color name="splash_gradient_end">#110B0A</color>
+
+</resources>

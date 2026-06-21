@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Categories')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('categories')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="#{sidebar.categories}">Categories</h1>
+                <a th:href="@{/categories/new}" class="btn btn-primary" th:text="#{categories.new}">Add Category</a>
+            </header>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th th:text="#{common.code}">Code</th>
+                            <th th:text="#{categories.icon}">Icon Name</th>
+                            <th>Sort Order</th>
+                            <th th:text="#{common.status}">Status</th>
+                            <th>Name (EN)</th>
+                            <th>Name (TR)</th>
+                            <th style="text-align: right;" th:text="#{common.actions}">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cat : ${categories}">
+                            <td th:text="${cat.id}">1</td>
+                            <td th:text="${cat.code}">PRANAYAMA</td>
+                            <td th:text="${cat.iconName}">wind</td>
+                            <td th:text="${cat.sortOrder}">1</td>
+                            <td>
+                                <span th:if="${cat.isActive}" class="badge badge-success" th:text="#{users.status_active}">Active</span>
+                                <span th:unless="${cat.isActive}" class="badge badge-danger" th:text="#{users.status_inactive}">Inactive</span>
+                            </td>
+                            <td th:text="${cat.nameEn}">Pranayama</td>
+                            <td th:text="${cat.nameTr}">Pranayama</td>
+                            <td style="text-align: right; display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <a th:href="@{/categories/{id}/edit(id=${cat.id})}" class="btn btn-secondary" 
+                                   style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" th:text="#{common.edit}">Edit</a>
+                                <form th:action="@{/categories/{id}/delete(id=${cat.id})}" method="post" 
+                                      onsubmit="return confirm('Are you sure?');" 
+                                      style="display: inline;">
+                                    <button class="btn btn-danger" type="submit" 
+                                            style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" th:text="#{common.delete}">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

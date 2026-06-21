@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Pattern Form')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('patterns')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="${pattern.id != null ? #messages.msg('patterns.edit') : #messages.msg('patterns.create')}">Pattern Form</h1>
+            </header>
+
+            <div class="form-container">
+                <form th:action="${pattern.id != null} ? @{/patterns/{id}/edit(id=${pattern.id})} : @{/patterns/new}" 
+                      method="post" th:object="${pattern}">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="code" th:text="#{common.code}">Pattern Code</label>
+                        <input class="form-input" type="text" id="code" th:field="*{code}" required placeholder="e.g. BOX_BREATHING">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="inhaleSeconds" th:text="#{patterns.inhale}">Inhale (Seconds)</label>
+                            <input class="form-input" type="number" id="inhaleSeconds" th:field="*{inhaleSeconds}" required min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="holdFullSeconds" th:text="#{patterns.hold_full}">Hold Full (Seconds)</label>
+                            <input class="form-input" type="number" id="holdFullSeconds" th:field="*{holdFullSeconds}" required min="0">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="exhaleSeconds" th:text="#{patterns.exhale}">Exhale (Seconds)</label>
+                            <input class="form-input" type="number" id="exhaleSeconds" th:field="*{exhaleSeconds}" required min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="holdEmptySeconds" th:text="#{patterns.hold_empty}">Hold Empty (Seconds)</label>
+                            <input class="form-input" type="number" id="holdEmptySeconds" th:field="*{holdEmptySeconds}" required min="0">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="totalCycles">Total Cycles</label>
+                            <input class="form-input" type="number" id="totalCycles" th:field="*{totalCycles}" required min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="sortOrder">Sort Order</label>
+                            <input class="form-input" type="number" id="sortOrder" th:field="*{sortOrder}" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="difficulty" th:text="#{common.difficulty}">Difficulty</label>
+                            <select class="form-input" id="difficulty" th:field="*{difficulty}" required style="background: var(--bg-primary); color: var(--text-primary);">
+                                <option value="BEGINNER">Beginner</option>
+                                <option value="INTERMEDIATE">Intermediate</option>
+                                <option value="ADVANCED">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="focusTag">Focus Tag</label>
+                            <select class="form-input" id="focusTag" th:field="*{focusTag}" required style="background: var(--bg-primary); color: var(--text-primary);">
+                                <option value="FOCUS">Focus</option>
+                                <option value="RELAX">Relax</option>
+                                <option value="ENERGY">Energy</option>
+                                <option value="SLEEP">Sleep</option>
+                                <option value="RECOVERY">Recovery</option>
+                                <option value="PERFORMANCE">Performance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="isActive" th:field="*{isActive}">
+                        <label class="form-label" for="isActive" style="margin-bottom: 0;" th:text="#{common.status}">Is Active</label>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">English Translation</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nameEn">Name (EN)</label>
+                        <input class="form-input" type="text" id="nameEn" th:field="*{nameEn}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="subtitleEn">Subtitle (EN)</label>
+                        <input class="form-input" type="text" id="subtitleEn" th:field="*{subtitleEn}" required>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Turkish Translation</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nameTr">Name (TR)</label>
+                        <input class="form-input" type="text" id="nameTr" th:field="*{nameTr}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="subtitleTr">Subtitle (TR)</label>
+                        <input class="form-input" type="text" id="subtitleTr" th:field="*{subtitleTr}" required>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" type="submit" th:text="#{common.save}">Save Pattern</button>
+                        <a th:href="@{/patterns}" class="btn btn-secondary" th:text="#{common.cancel}">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

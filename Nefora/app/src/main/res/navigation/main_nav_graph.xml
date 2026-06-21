@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.nefora.app.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard" />
+
+    <fragment
+        android:id="@+id/breathExercisesFragment"
+        android:name="com.nefora.app.ui.breath.BreathExercisesFragment"
+        android:label="@string/nav_breath" />
+
+    <fragment
+        android:id="@+id/exerciseCategoriesFragment"
+        android:name="com.nefora.app.ui.exercise.ExerciseCategoriesFragment"
+        android:label="@string/nav_exercise" />
+
+    <fragment
+        android:id="@+id/plansPlaceholderFragment"
+        android:name="com.nefora.app.ui.plans.PlansPlaceholderFragment"
+        android:label="@string/nav_plans" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.nefora.app.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <fragment
+        android:id="@+id/exerciseListFragment"
+        android:name="com.nefora.app.ui.exercise.ExerciseListFragment"
+        android:label="Exercises">
+        <argument
+            android:name="categoryCode"
+            app:argType="string" />
+    </fragment>
+
+</navigation>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_dashboard" />
+
+    <item
+        android:id="@+id/breathExercisesFragment"
+        android:icon="@drawable/ic_air"
+        android:title="@string/nav_breath" />
+
+    <item
+        android:id="@+id/exerciseCategoriesFragment"
+        android:icon="@drawable/ic_voice"
+        android:title="@string/nav_exercise" />
+
+    <item
+        android:id="@+id/plansPlaceholderFragment"
+        android:icon="@drawable/ic_calendar"
+        android:title="@string/nav_plans" />
+
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+
+</menu>

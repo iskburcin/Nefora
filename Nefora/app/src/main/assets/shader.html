@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FAF6F2;
+    }
+  </style>
+</head>
+<body>
+<div style="display:block; width:100%; height:100%; position:fixed; left:0; top:0;">
+<canvas id="shader-canvas" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas');
+  const params = new URLSearchParams(window.location.search);
+  const isLightTheme = params.get('theme') !== 'dark';
+  document.documentElement.style.background = isLightTheme ? '#FAF6F2' : '#0A0E17';
+  document.body.style.background = isLightTheme ? '#FAF6F2' : '#0A0E17';
+
+  function syncSize() {
+    const w = window.innerWidth || 1280;
+    const h = window.innerHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  window.addEventListener('resize', syncSize);
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+const bool lightTheme = ${isLightTheme ? 'true' : 'false'};
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 center = vec2(0.5);
+    
+    // Breathing cycle: Inhale (expand/brighten) -> Hold -> Exhale (contract/warm)
+    float cycle = mod(u_time * 0.25, 1.0);
+    
+    float pulse = 0.0;
+    vec3 color = vec3(0.0);
+    
+    if (cycle < 0.4) { // Inhale
+        pulse = smoothstep(0.0, 0.4, cycle);
+        color = lightTheme
+            ? mix(vec3(0.70, 0.36, 0.28), vec3(0.98, 0.90, 0.86), pulse)
+            : mix(vec3(0.1, 0.4, 0.8), vec3(0.9, 0.95, 1.0), pulse);
+    } else if (cycle < 0.6) { // Hold
+        pulse = 1.0;
+        color = lightTheme ? vec3(0.98, 0.90, 0.86) : vec3(0.9, 0.95, 1.0);
+    } else { // Exhale
+        pulse = 1.0 - smoothstep(0.6, 1.0, cycle);
+        color = lightTheme
+            ? mix(vec3(0.86, 0.73, 0.62), vec3(0.98, 0.90, 0.86), pulse)
+            : mix(vec3(0.63, 0.48, 0.36), vec3(0.9, 0.95, 1.0), pulse);
+    }
+    
+    float dist = distance(uv, center);
+    float radius = 0.2 + pulse * 0.15;
+    
+    // Core Orb
+    float glow = smoothstep(radius, radius - 0.2, dist);
+    
+    // Atmospheric glow
+    float aura = smoothstep(radius + 0.25, radius, dist) * 0.4;
+    
+    vec3 bgColor = lightTheme
+        ? mix(vec3(0.98, 0.96, 0.94), vec3(0.95, 0.91, 0.87), uv.y)
+        : mix(vec3(0.04, 0.06, 0.1), vec3(0.01, 0.02, 0.04), uv.y);
+    
+    vec3 finalColor = mix(bgColor, color, (glow + aura) * 0.75);
+    
+    // Subtle moving ambient stars/particles
+    float n = fract(sin(dot(uv + u_time * 0.005, vec2(12.9898, 78.233))) * 43758.5453);
+    if (n > 0.997) finalColor += (lightTheme ? vec3(0.10, 0.06, 0.04) : vec3(0.3)) * pulse;
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+  function render(t) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+</body>
+</html>

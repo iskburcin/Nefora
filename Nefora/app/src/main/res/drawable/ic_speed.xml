@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/nefora_primary"
+        android:pathData="M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4ZM12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18Z" />
+    <path
+        android:fillColor="@color/nefora_primary"
+        android:pathData="M12,8V12L15,14"
+        android:strokeColor="@color/nefora_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+</vector>

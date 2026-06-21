@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - User Management')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('users')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="#{users.title}">User Management</h1>
+            </header>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th th:text="#{common.name}">Full Name</th>
+                            <th th:text="#{login.username}">Username</th>
+                            <th th:text="#{users.email}">Email</th>
+                            <th th:text="#{users.role}">Role</th>
+                            <th th:text="#{common.status}">Status</th>
+                            <th style="text-align: right;" th:text="#{common.actions}">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${usersPage.content}">
+                            <td th:text="${user.id}">1</td>
+                            <td th:text="${user.fullName}">John Doe</td>
+                            <td th:text="${user.username}">johndoe</td>
+                            <td th:text="${user.email}">john@example.com</td>
+                            <td>
+                                <span th:text="${user.role}" class="badge badge-info">USER</span>
+                            </td>
+                            <td>
+                                <span th:if="${user.active}" class="badge badge-success" th:text="#{users.status_active}">Active</span>
+                                <span th:unless="${user.active}" class="badge badge-danger" th:text="#{users.status_inactive}">Disabled</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <form th:action="@{/users/{id}/toggle-status(id=${user.id})}" method="post" style="display: inline;">
+                                    <button class="btn btn-secondary" type="submit" 
+                                             th:text="${user.active ? 'Disable' : 'Enable'}"
+                                             style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">
+                                        Toggle
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" th:if="${usersPage.totalPages > 1}">
+                <a th:each="i : ${#numbers.sequence(0, usersPage.totalPages - 1)}"
+                   th:href="@{/users(page=${i}, size=${usersPage.size})}"
+                   th:text="${i + 1}"
+                   th:classappend="${usersPage.number == i} ? 'active' : ''"
+                   class="pagination-link">
+                    1
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

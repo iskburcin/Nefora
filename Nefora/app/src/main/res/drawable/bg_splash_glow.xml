@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Splash Screen Background Glow Drawable
+    ============================================================
+    Produces the soft ambient glow effect seen on the splash screen:
+    two concentric semi-transparent circles (terracotta tints) centered
+    in the layout, layered to create a radial "light" feeling.
+
+    Usage in activity_splash.xml:
+        <View
+            android:layout_width="320dp"
+            android:layout_height="320dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_splash_glow" />
+
+    Design inspiration: The HTML mockup uses Tailwind blur-[40px] on
+    concentric circles. Android does not have hardware blur on Views in
+    this API range without RenderEffect (API 31+, safe to use on minSdk=33).
+    This layered gradient achieves a similar soft-glow look without blur.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Outermost ring — very faint terracotta halo -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#10924A3A" />
+        </shape>
+    </item>
+
+    <!-- Middle ring — slightly more opaque, inset 20% -->
+    <item
+        android:bottom="40dp"
+        android:left="40dp"
+        android:right="40dp"
+        android:top="40dp">
+        <shape android:shape="oval">
+            <solid android:color="#20D27D6B" />
+        </shape>
+    </item>
+
+    <!-- Inner glow — warm terracotta, inset 40% -->
+    <item
+        android:bottom="80dp"
+        android:left="80dp"
+        android:right="80dp"
+        android:top="80dp">
+        <shape android:shape="oval">
+            <solid android:color="#35D27D6B" />
+        </shape>
+    </item>
+
+    <!-- Core highlight — brightest center, inset 60% -->
+    <item
+        android:bottom="120dp"
+        android:left="120dp"
+        android:right="120dp"
+        android:top="120dp">
+        <shape android:shape="oval">
+            <solid android:color="#50FFAD9E" />
+        </shape>
+    </item>
+
+</layer-list>

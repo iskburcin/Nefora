@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Adaptive Icon Foreground Layer
+    ============================================================
+    This is the foreground layer for the adaptive launcher icon.
+
+    Design:
+      - The lungs glyph (terracotta, same shape as ic_logo_glyph.xml)
+        is drawn with padding so it sits within the safe-zone circle
+        (66dp of the 108dp total canvas → ~61% of canvas)
+      - Background: transparent (background color set separately in
+        ic_launcher_background.xml → cream #FBF9F4)
+
+    Canvas size: 108×108dp (Android adaptive icon standard)
+    Safe zone:   66dp circle centered at 54dp,54dp
+
+    Used in mipmap-anydpi-v26/ic_launcher.xml as android:drawable.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Trachea stem -->
+    <path
+        android:fillColor="#924A3A"
+        android:pathData="
+          M50,22
+          C50,22 50,20 54,20
+          C58,20 58,22 58,22
+          L58,40
+          C58,40 58,42 54,42
+          C50,42 50,40 50,40
+          Z" />
+
+    <!-- Left lung lobe -->
+    <path
+        android:fillColor="#924A3A"
+        android:pathData="
+          M48,38
+          C48,38 26,36 20,54
+          C16,64 18,80 28,88
+          C36,94 46,92 50,86
+          C54,80 54,68 52,58
+          Z" />
+
+    <!-- Right lung lobe -->
+    <path
+        android:fillColor="#924A3A"
+        android:pathData="
+          M60,38
+          C60,38 82,36 88,54
+          C92,64 90,80 80,88
+          C72,94 62,92 58,86
+          C54,80 54,68 56,58
+          Z" />
+
+    <!-- Left lobe inner highlight -->
+    <path
+        android:fillColor="#D27D6B"
+        android:fillAlpha="0.4"
+        android:pathData="
+          M44,46
+          C44,46 28,46 24,58
+          C20,68 24,80 32,84
+          C38,87 44,84 46,78
+          C48,72 48,60 46,52
+          Z" />
+
+    <!-- Right lobe inner highlight -->
+    <path
+        android:fillColor="#D27D6B"
+        android:fillAlpha="0.4"
+        android:pathData="
+          M64,46
+          C64,46 80,46 84,58
+          C88,68 84,80 76,84
+          C70,87 64,84 62,78
+          C60,72 60,60 62,52
+          Z" />
+
+</vector>

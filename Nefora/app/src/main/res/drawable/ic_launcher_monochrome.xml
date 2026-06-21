@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Monochrome Icon Layer (Android 13+ themed icon)
+    ============================================================
+    This layer is used as <monochrome> in ic_launcher.xml.
+    Android 13+ (API 33, which is our minSdk) tints this single-color
+    glyph to match the user's Material You wallpaper theme colors.
+
+    Design (from Image 1 — glowing amber-on-black version):
+      The glyph is identical to the foreground lungs shape but
+      rendered in a single flat color (white / #FFFFFF). The system
+      applies its own tint; the actual color you set here is ignored
+      at runtime — only the shape silhouette matters.
+
+    Safe zone: same 108dp canvas, glyph within ~66dp circle center.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Trachea stem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+          M50,22
+          C50,22 50,20 54,20
+          C58,20 58,22 58,22
+          L58,40
+          C58,40 58,42 54,42
+          C50,42 50,40 50,40
+          Z" />
+
+    <!-- Left lung lobe -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+          M48,38
+          C48,38 26,36 20,54
+          C16,64 18,80 28,88
+          C36,94 46,92 50,86
+          C54,80 54,68 52,58
+          Z" />
+
+    <!-- Right lung lobe -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+          M60,38
+          C60,38 82,36 88,54
+          C92,64 90,80 80,88
+          C72,94 62,92 58,86
+          C54,80 54,68 56,58
+          Z" />
+
+</vector>

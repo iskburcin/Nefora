@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Exercises')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('exercises')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="#{exercises.title}">Exercises</h1>
+                <a th:href="@{/exercises/new}" class="btn btn-primary" th:text="#{exercises.new}">Add Exercise</a>
+            </header>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th th:text="#{exercises.category}">Category</th>
+                            <th th:text="#{common.code}">Code</th>
+                            <th th:text="#{common.difficulty}">Difficulty</th>
+                            <th th:text="#{exercises.execution_mode}">Execution Mode</th>
+                            <th>Name (EN)</th>
+                            <th>Sort Order</th>
+                            <th th:text="#{common.status}">Status</th>
+                            <th style="text-align: right;" th:text="#{common.actions}">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ex : ${exercises}">
+                            <td th:text="${ex.id}">1</td>
+                            <td th:text="${ex.categoryCode}">ARTICULATION</td>
+                            <td th:text="${ex.code}">EXERCISE_CODE</td>
+                            <td th:text="${ex.difficulty}">BEGINNER</td>
+                            <td th:text="${ex.executionMode}">TIME</td>
+                            <td th:text="${ex.nameEn}">Example Exercise</td>
+                            <td th:text="${ex.sortOrder}">0</td>
+                            <td>
+                                <span th:if="${ex.isActive}" class="badge badge-success" th:text="#{users.status_active}">Active</span>
+                                <span th:unless="${ex.isActive}" class="badge badge-danger" th:text="#{users.status_inactive}">Inactive</span>
+                            </td>
+                            <td style="text-align: right; display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <a th:href="@{/exercises/{id}/edit(id=${ex.id})}" class="btn btn-secondary" 
+                                   style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" th:text="#{common.edit}">Edit</a>
+                                <form th:action="@{/exercises/{id}/delete(id=${ex.id})}" method="post" 
+                                      onsubmit="return confirm('Are you sure?');" 
+                                      style="display: inline;">
+                                    <button class="btn btn-danger" type="submit" 
+                                            style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" th:text="#{common.delete}">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

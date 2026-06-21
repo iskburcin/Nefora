@@ -1,0 +1,13 @@
+.env
+**/target/
+**/*.log
+**/logs/
+.idea/
+.vscode/
+.agents/
+*.class
+*.jar
+*.war
+private/
+
+todo.md

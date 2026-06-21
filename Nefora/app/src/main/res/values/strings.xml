@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NEFORA — Strings (English, default locale)
+    Naming convention:  screen_element
+    Shared strings:     common_*
+    Companion: values-tr/strings.xml (Turkish)
+-->
+<resources>
+    <string name="app_name">NEFora</string>
+
+    <!-- Common -->
+    <string name="common_continue">Continue</string>
+    <string name="common_skip">Skip</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_get_started">Get Started</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_coming_soon">Coming soon</string>
+    <string name="common_ok">OK</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_no">No</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline_line1">Train Your Breath.</string>
+    <string name="splash_tagline_line2">Shape Your Voice.</string>
+
+    <!-- Onboarding — Diction -->
+    <string name="onboarding_diction_title">Speak with Clarity</string>
+    <string name="onboarding_diction_subtitle">Master the art of precise diction with science-backed exercises designed for professionals.</string>
+    <string name="onboarding_feature_tongue_title">Tongue Exercises</string>
+    <string name="onboarding_feature_tongue_caption">Improve agility and precision</string>
+    <string name="onboarding_feature_resonance_title">Resonance Training</string>
+    <string name="onboarding_feature_resonance_caption">Develop a rich, full-bodied voice</string>
+    <string name="onboarding_feature_speed_title">Speed Practice</string>
+    <string name="onboarding_feature_speed_caption">Build fluency and reduce hesitations</string>
+
+    <!-- Onboarding — Breathing -->
+    <string name="onboarding_breathing_title">Master Your Breath</string>
+    <string name="onboarding_breathing_subtitle">Control your breath to control your voice. Scientifically validated techniques for performers.</string>
+    <string name="onboarding_feature_patterns_title">Breath Patterns</string>
+    <string name="onboarding_feature_patterns_caption">Box, diaphragmatic, and more</string>
+    <string name="onboarding_feature_timed_title">Timed Sessions</string>
+    <string name="onboarding_feature_timed_caption">Track and improve over time</string>
+    <string name="onboarding_feature_relaxation_title">Relaxation Techniques</string>
+    <string name="onboarding_feature_relaxation_caption">Release tension for better projection</string>
+
+    <!-- Onboarding — AI Coach -->
+    <string name="onboarding_ai_title">Your Personal AI Coach</string>
+    <string name="onboarding_ai_subtitle">Real-time feedback and personalized training plans powered by advanced AI.</string>
+    <string name="onboarding_ai_chip_recommendations">AI Recommendations</string>
+    <string name="onboarding_ai_chip_statistics">Statistics</string>
+    <string name="onboarding_ai_chip_smart_plans">Smart Plans</string>
+
+    <!-- Auth — Sign Up -->
+    <string name="auth_signup_title">Create Account</string>
+    <string name="auth_signup_subtitle">Join NEFora and start your voice journey</string>
+    <string name="auth_signup_name_hint">Full Name</string>
+    <string name="auth_signup_email_hint">Email Address</string>
+    <string name="auth_signup_password_hint">Password</string>
+    <string name="auth_signup_button">Create Account</string>
+    <string name="auth_signup_footer">Already have an account? </string>
+    <string name="auth_signup_footer_link">Log in</string>
+    <string name="auth_signup_mock_success">Account created (mock) — welcome to NEFora!</string>
+    <string name="auth_signup_error_name_empty">Please enter your full name</string>
+    <string name="auth_signup_error_email_invalid">Please enter a valid email address</string>
+    <string name="auth_signup_error_password_short">Password must be at least 8 characters</string>
+    <string name="auth_signup_strength_label">Password Strength</string>
+
+    <!-- Auth — Sign In -->
+    <string name="auth_signin_title">Welcome Back</string>
+    <string name="auth_signin_subtitle">Sign in to continue your training</string>
+    <string name="auth_signin_email_hint">Email Address</string>
+    <string name="auth_signin_password_hint">Password</string>
+    <string name="auth_signin_forgot_password">Forgot Password?</string>
+    <string name="auth_signin_button">Sign In</string>
+    <string name="auth_signin_divider">OR</string>
+    <string name="auth_signin_google_button">Sign in with Google</string>
+    <string name="auth_signin_google_coming_soon">Google Sign-In coming soon</string>
+    <string name="auth_signin_footer">Don\'t have an account? </string>
+    <string name="auth_signin_footer_link">Sign Up</string>
+
+    <!-- Auth — Forgot Password -->
+    <string name="auth_forgot_title">Reset Password</string>
+    <string name="auth_forgot_subtitle">Enter your email and we\'ll send a verification code</string>
+    <string name="auth_forgot_email_hint">Email Address</string>
+    <string name="auth_forgot_button">Send Reset Link</string>
+    <string name="auth_forgot_back_link">Back to Sign In</string>
+    <string name="auth_forgot_mock_success">Reset link sent (mock) — check your inbox</string>
+    <string name="auth_forgot_email_btn">Send Code</string>
+    <string name="auth_forgot_token_subtitle">Enter the 6-digit code sent to %1$s</string>
+    <string name="auth_forgot_token_hint">Verification Code</string>
+    <string name="auth_forgot_token_btn">Verify Code</string>
+    <string name="auth_forgot_token_error_invalid">Invalid verification code (must be 6 digits)</string>
+    <string name="auth_forgot_token_mock_success">Code verified successfully</string>
+    <string name="auth_forgot_resend_btn">Resend Code</string>
+    <string name="auth_forgot_pass_subtitle">Create a new secure password</string>
+    <string name="auth_forgot_pass_hint">New Password</string>
+    <string name="auth_forgot_confirm_pass_hint">Confirm New Password</string>
+    <string name="auth_forgot_pass_btn">Reset Password</string>
+    <string name="auth_forgot_pass_error_mismatch">Passwords do not match</string>
+    <string name="auth_forgot_pass_error_empty">Please enter a password</string>
+    <string name="auth_forgot_pass_mock_success">Password reset successfully! Please sign in.</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_breath">Breath</string>
+    <string name="nav_exercise">Exercise</string>
+    <string name="nav_plans">Plans</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Plans Placeholder -->
+    <string name="plans_placeholder_title">Training Plans</string>
+    <string name="plans_placeholder_subtitle">Full training plans are coming in Phase 2</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_greeting_morning">Good morning, %1$s</string>
+    <string name="dashboard_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="dashboard_greeting_evening">Good evening, %1$s</string>
+    <string name="dashboard_subtitle">Ready to train your voice today?</string>
+    <string name="dashboard_streak_label">Day Streak</string>
+    <string name="dashboard_goal_label">Daily Goal</string>
+    <string name="dashboard_weekly_chart_title">Weekly Practice</string>
+    <string name="dashboard_recommended_title">Recommended for You</string>
+    <string name="dashboard_recommended_badge">AI Pick</string>
+    <string name="dashboard_start_session">Start Session</string>
+    <string name="dashboard_recent_title">Recent Activities</string>
+    <string name="dashboard_recent_details_soon">Activity details coming soon</string>
+
+    <!-- Select Category -->
+    <string name="select_category_title">Select Exercise Type</string>
+    <string name="select_category_subtitle">Choose a category to get started</string>
+    <string name="select_category_toast">%1$s exercises — coming soon!</string>
+
+    <!-- Category names -->
+    <string name="category_breath">Breath</string>
+    <string name="category_tongue">Tongue</string>
+    <string name="category_lip">Lip</string>
+    <string name="category_jaw">Jaw</string>
+    <string name="category_tongue_twisters">Tongue Twisters</string>
+    <string name="category_articulation">Articulation</string>
+    <string name="category_resonance">Resonance</string>
+
+    <!-- Exercise Library -->
+    <string name="exercise_library_title">Exercise Library</string>
+    <string name="exercise_library_subtitle">Explore all exercise categories</string>
+    <string name="exercise_count_format">%1$d Exercises</string>
+    <string name="exercise_fab_coming_soon">Quick practice — coming soon</string>
+
+    <!-- Breath Hub -->
+    <string name="breath_hub_title">Breath Mastery</string>
+    <string name="breath_hub_subtitle">Control your breath, control your voice</string>
+    <string name="breath_hub_featured_title">Full Breath Workout</string>
+    <string name="breath_hub_featured_desc">A comprehensive session combining diaphragmatic breathing, resonance, and projection exercises.</string>
+    <string name="breath_hub_begin_session">Begin Session</string>
+    <string name="breath_hub_weekly_goal">Weekly Goal</string>
+    <string name="breath_hub_fab_create_plan">Create Custom Plan</string>
+    <string name="breath_hub_fab_add_twister">Add Custom Twister</string>
+    <string name="breath_hub_fab_add_breath">Add Custom Breath</string>
+    <string name="breath_hub_fab_coming_soon">This feature is coming in Phase 2</string>
+
+    <!-- Breath Patterns -->
+    <string name="breath_patterns_title">Breath Patterns</string>
+    <string name="breath_patterns_subtitle">Choose a pattern to begin your session</string>
+    <string name="breath_filter_all">All</string>
+    <string name="breath_filter_focus">Focus</string>
+    <string name="breath_filter_relax">Relax</string>
+    <string name="breath_filter_energy">Energy</string>
+    <string name="breath_pattern_timing_format">%1$d-%2$d-%3$d-%4$d</string>
+    <string name="breath_difficulty_beginner">Beginner</string>
+    <string name="breath_difficulty_intermediate">Intermediate</string>
+    <string name="breath_difficulty_advanced">Advanced</string>
+    <string name="breath_pattern_play">Play</string>
+    <string name="breath_pattern_add_soon">Add custom breath — coming soon</string>
+
+    <!-- Active Session -->
+    <string name="session_phase_inhale">Inhale</string>
+    <string name="session_phase_hold">Hold</string>
+    <string name="session_phase_exhale">Exhale</string>
+    <string name="session_phase_hold_out">Hold</string>
+    <string name="session_total_timer_label">Total Time</string>
+    <string name="session_end_title">End Session?</string>
+    <string name="session_end_message">Your progress will not be saved.</string>
+    <string name="session_end_confirm">End</string>
+    <string name="session_end_cancel">Keep Going</string>
+    <string name="session_bpm_label">BPM</string>
+    <string name="session_type_box">Box Breathing</string>
+    <string name="session_metronome_label">Metronome</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit_button">Edit Profile</string>
+    <string name="profile_edit_soon">Edit profile — coming soon</string>
+    <string name="profile_stats_hours">Practice Hours</string>
+    <string name="profile_stats_exercises">Exercises Done</string>
+    <string name="profile_activity_title">Activity History</string>
+    <string name="profile_pref_saved_plans">Saved Plans</string>
+    <string name="profile_pref_favorites">Favorite Twisters</string>
+    <string name="profile_pref_history">History</string>
+    <string name="profile_pref_settings">Account Settings</string>
+    <string name="profile_pref_language">Language</string>
+    <string name="profile_pref_theme">Theme</string>
+    <string name="profile_pref_soon">%1$s — coming soon</string>
+    <string name="profile_logout_button">Logout</string>
+    <string name="profile_logout_title">Log out?</string>
+    <string name="profile_logout_message">You will be returned to the sign-in screen.</string>
+    <string name="profile_logout_confirm">Log out</string>
+
+    <!-- Language / Theme toggles -->
+    <string name="lang_toggle_en">EN</string>
+    <string name="lang_toggle_tr">TR</string>
+    <string name="theme_toggle_light">Light</string>
+    <string name="theme_toggle_dark">Dark</string>
+
+    <!-- Aliases / missing keys used by layout XML files -->
+    <!-- Auth field hints (layouts use auth_field_* keys) -->
+    <string name="auth_field_email">Email Address</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_field_fullname">Full Name</string>
+    <!-- Auth button labels -->
+    <string name="auth_signin_btn">Sign In</string>
+    <string name="auth_signin_forgot">Forgot Password?</string>
+    <string name="auth_signin_google">Sign in with Google</string>
+    <string name="auth_or_divider">OR</string>
+    <string name="auth_signup_btn">Create Account</string>
+    <string name="auth_signup_theme_light">Light</string>
+    <string name="auth_signup_theme_dark">Dark</string>
+    <!-- Forgot password -->
+    <string name="auth_forgot_btn">Send Reset Link</string>
+    <string name="auth_forgot_back">Back to Sign In</string>
+    <!-- Session -->
+    <string name="session_default_name">Box Breathing</string>
+    <string name="session_btn_stop">Stop</string>
+    <string name="session_btn_pause">Pause / Play</string>
+    <!-- Breath patterns -->
+    <string name="breath_pattern_title">Breath Patterns</string>
+    <!-- Breath hub patterns -->
+    <string name="breath_hub_featured_label">Full Breath Workout</string>
+    <string name="breath_hub_pattern_box">Box</string>
+    <string name="breath_hub_pattern_478">4-7-8</string>
+    <string name="breath_hub_pattern_wim">Wim Hof</string>
+    <string name="breath_hub_fab_label">Add</string>
+    <!-- Exercise categories -->
+    <string name="exercise_categories_title">Exercise Library</string>
+    <string name="exercise_categories_subtitle">Explore all exercise categories</string>
+    <!-- Plans placeholder -->
+    <string name="plans_coming_soon">Training Plans</string>
+    <string name="plans_coming_soon_subtitle">Full plans are coming in Phase 2</string>
+    <!-- Profile -->
+    <string name="profile_avatar_desc">User avatar</string>
+    <string name="profile_default_name">User</string>
+    <string name="profile_default_role">Beginner</string>
+    <string name="profile_stat_hours">Practice Hours</string>
+    <string name="profile_stat_exercises">Exercises Done</string>
+    <!-- Dashboard -->
+    <string name="dashboard_avatar_desc">User avatar</string>
+    <string name="dashboard_notifications_desc">Notifications</string>
+    <string name="dashboard_recommended_default">Full Breath Workout</string>
+    <string name="dashboard_recent_header">Recent Activities</string>
+    <!-- Onboarding dicion (layouts use _dicion_ keys) -->
+    <string name="onboarding_dicion_title">Speak with Clarity</string>
+    <string name="onboarding_dicion_subtitle">Master the art of precise diction with science-backed exercises.</string>
+    <string name="onboarding_dicion_feature1_title">Tongue Exercises</string>
+    <string name="onboarding_dicion_feature1_caption">Improve agility and precision</string>
+    <string name="onboarding_dicion_feature2_title">Resonance Training</string>
+    <string name="onboarding_dicion_feature2_caption">Develop a rich, full-bodied voice</string>
+    <string name="onboarding_dicion_feature3_title">Speed Practice</string>
+    <string name="onboarding_dicion_feature3_caption">Build fluency and reduce hesitations</string>
+    <!-- Onboarding breathing (feature rows) -->
+    <string name="onboarding_breathing_feature1">• Breath Patterns: Box, diaphragmatic, and more</string>
+    <string name="onboarding_breathing_feature2">• Timed Sessions: Track and improve over time</string>
+    <string name="onboarding_breathing_feature3">• Relaxation: Release tension for better projection</string>
+    <!-- Onboarding AI chips -->
+    <string name="onboarding_ai_chip1">AI Recommendations</string>
+    <string name="onboarding_ai_chip2">Statistics</string>
+    <string name="onboarding_ai_chip3">Smart Plans</string>
+</resources>

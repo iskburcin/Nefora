@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: header('Nefora Admin - Exercise Form')}"></head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Fragment -->
+        <aside th:replace="~{fragments :: sidebar('exercises')}"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title" th:text="${exercise.id != null ? #messages.msg('exercises.edit') : #messages.msg('exercises.create')}">Exercise Form</h1>
+            </header>
+
+            <div class="form-container">
+                <form th:action="${exercise.id != null} ? @{/exercises/{id}/edit(id=${exercise.id})} : @{/exercises/new}" 
+                      method="post" th:object="${exercise}">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="categoryId" th:text="#{exercises.category}">Category</label>
+                        <select class="form-input" id="categoryId" th:field="*{categoryId}" required style="background: var(--bg-primary); color: var(--text-primary);">
+                            <option value="" disabled selected>Select Category</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.code} + ' (' + ${cat.nameEn} + ')'"></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="code" th:text="#{common.code}">Exercise Code</label>
+                        <input class="form-input" type="text" id="code" th:field="*{code}" required placeholder="e.g. ARTIC_SZ_CLARITY">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="difficulty" th:text="#{common.difficulty}">Difficulty</label>
+                        <select class="form-input" id="difficulty" th:field="*{difficulty}" required style="background: var(--bg-primary); color: var(--text-primary);">
+                            <option value="BEGINNER">BEGINNER</option>
+                            <option value="INTERMEDIATE">INTERMEDIATE</option>
+                            <option value="ADVANCED">ADVANCED</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="executionMode" th:text="#{exercises.execution_mode}">Execution Mode</label>
+                        <select class="form-input" id="executionMode" th:field="*{executionMode}" required style="background: var(--bg-primary); color: var(--text-primary);">
+                            <option value="TIME">TIME</option>
+                            <option value="REPS">REPS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="defaultDurationSeconds" th:text="#{exercises.duration}">Default Duration (Seconds)</label>
+                        <input class="form-input" type="number" id="defaultDurationSeconds" th:field="*{defaultDurationSeconds}" placeholder="e.g. 60">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="defaultReps" th:text="#{exercises.reps}">Default Reps</label>
+                        <input class="form-input" type="number" id="defaultReps" th:field="*{defaultReps}" placeholder="e.g. 10">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="targetMuscles" th:text="#{exercises.muscles}">Target Muscles / Speech Organs</label>
+                        <input class="form-input" type="text" id="targetMuscles" th:field="*{targetMuscles}" placeholder="e.g. Tongue, Lips, Soft Palate">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="iconName">Icon Name</label>
+                        <input class="form-input" type="text" id="iconName" th:field="*{iconName}" placeholder="e.g. ic_vocal_drill">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sortOrder">Sort Order</label>
+                        <input class="form-input" type="number" id="sortOrder" th:field="*{sortOrder}" required>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="isActive" th:field="*{isActive}">
+                        <label class="form-label" for="isActive" style="margin-bottom: 0;" th:text="#{common.status}">Is Active</label>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">English Translation</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nameEn">Name (EN)</label>
+                        <input class="form-input" type="text" id="nameEn" th:field="*{nameEn}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="descEn">Description (EN)</label>
+                        <textarea class="form-input" id="descEn" th:field="*{descEn}" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="instructionTextEn">Instruction Text (EN)</label>
+                        <textarea class="form-input" id="instructionTextEn" th:field="*{instructionTextEn}" rows="4"></textarea>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Turkish Translation</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nameTr">Name (TR)</label>
+                        <input class="form-input" type="text" id="nameTr" th:field="*{nameTr}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="descTr">Description (TR)</label>
+                        <textarea class="form-input" id="descTr" th:field="*{descTr}" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="instructionTextTr">Instruction Text (TR)</label>
+                        <textarea class="form-input" id="instructionTextTr" th:field="*{instructionTextTr}" rows="4"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" type="submit" th:text="#{common.save}">Save Exercise</button>
+                        <a th:href="@{/exercises}" class="btn btn-secondary" th:text="#{common.cancel}">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_onboarding_ai_coach.xml — Slide 3: "Your Personal AI Coach" -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackground"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center_horizontal">
+
+        <!-- Holographic Visualizer Container (Double Glass Rings) -->
+        <FrameLayout
+            android:layout_width="280dp"
+            android:layout_height="280dp"
+            android:layout_marginTop="24dp"
+            android:layout_gravity="center_horizontal">
+
+            <!-- Glow behind -->
+            <View
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_splash_glow"
+                android:alpha="0.3" />
+
+            <!-- Glass Ring 1 (Outer) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="140dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorOutlineVariant"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                android:alpha="0.25" />
+
+            <!-- Glass Ring 2 (Middle) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="210dp"
+                android:layout_height="210dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="105dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorOutlineVariant"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                android:alpha="0.5" />
+
+            <!-- Central Hologram / Logo Image -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="70dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="@android:color/white"
+                app:cardBackgroundColor="@color/nefora_primary">
+
+                <ImageView
+                    android:id="@+id/iv_illustration"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/logo_circle"
+                    android:padding="24dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/onboarding_ai_title" />
+            </com.google.android.material.card.MaterialCardView>
+
+        </FrameLayout>
+
+        <!-- Typography Headline & Subtitle -->
+        <TextView
+            android:id="@+id/tv_headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/onboarding_ai_title"
+            android:textAppearance="@style/TextAppearance.Nefora.HeadlineLg"
+            android:textColor="?attr/colorPrimary"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tv_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginHorizontal="16dp"
+            android:text="@string/onboarding_ai_subtitle"
+            android:textAppearance="@style/TextAppearance.Nefora.BodyLg"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:gravity="center" />
+
+        <!-- Feature chips -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_features"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="24dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="8dp">
+
+            <!-- AI Recommendations Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_recommendations"
+                style="@style/Widget.MaterialComponents.Chip.Entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/onboarding_ai_chip1"
+                android:checkable="false"
+                android:textColor="?attr/colorOnSurface"
+                app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                app:chipStrokeColor="?attr/colorOutlineVariant"
+                app:chipStrokeWidth="1dp"
+                app:chipIcon="@drawable/ic_brain"
+                app:chipIconTint="?attr/colorPrimary"
+                app:chipCornerRadius="16dp" />
+
+            <!-- Statistics Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_statistics"
+                style="@style/Widget.MaterialComponents.Chip.Entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/onboarding_ai_chip2"
+                android:checkable="false"
+                android:textColor="?attr/colorOnSurface"
+                app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                app:chipStrokeColor="?attr/colorOutlineVariant"
+                app:chipStrokeWidth="1dp"
+                app:chipIcon="@drawable/ic_chart"
+                app:chipIconTint="?attr/colorPrimary"
+                app:chipCornerRadius="16dp" />
+
+            <!-- Smart Plans Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_smart_plans"
+                style="@style/Widget.MaterialComponents.Chip.Entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/onboarding_ai_chip3"
+                android:checkable="false"
+                android:textColor="?attr/colorOnSurface"
+                app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                app:chipStrokeColor="?attr/colorOutlineVariant"
+                app:chipStrokeWidth="1dp"
+                app:chipIcon="@drawable/ic_route"
+                app:chipIconTint="?attr/colorPrimary"
+                app:chipCornerRadius="16dp" />
+        </com.google.android.material.chip.ChipGroup>
+
+    </LinearLayout>
+</ScrollView>
